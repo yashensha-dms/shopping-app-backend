@@ -348,6 +348,11 @@ Route::group(['middleware' => ['localization','auth:sanctum']], function () {
   Route::post('attachment/compress/restore', 'App\Http\Controllers\AttachmentCompressController@restore')->middleware('can:attachment.create');
   Route::apiResource('attachment', 'App\Http\Controllers\AttachmentController');
 
+  // Image Compressor
+  Route::get('image-compressor/scan', 'App\Http\Controllers\ImageCompressionController@scan')->middleware('can:attachment.index');
+  Route::post('image-compressor/compress', 'App\Http\Controllers\ImageCompressionController@compress')->middleware('can:attachment.create');
+  Route::post('image-compressor/restore', 'App\Http\Controllers\ImageCompressionController@restore')->middleware('can:attachment.create');
+
   // Blogs
   Route::apiResource('blog', 'App\Http\Controllers\BlogController',[
     'only' => ['store', 'update', 'destroy'],
